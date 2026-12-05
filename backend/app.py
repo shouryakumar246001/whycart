@@ -62,7 +62,10 @@ def create_app(engine=None, redis=None):
     def end_timer(response):
         route = (request.endpoint or 'other').removeprefix('catalog.')
         metrics.observe_request(route, response.status_code, perf_counter() - g.started)
-        response.headers['Cache-Control'] = 'no-store'
+        if response.status_code == 200 and route in ('departments', 'offers', 'market'):
+            response.headers['Cache-Control'] = 'public, max-age=60, stale-while-revalidate=300'
+        else:
+            response.headers['Cache-Control'] = 'no-store'
         return response
 
     @app.errorhandler(HTTPException)

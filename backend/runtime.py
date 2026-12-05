@@ -24,8 +24,12 @@ def now():
 
 def database(direct=False):
     key = 'DIRECT_DATABASE_URL' if direct and os.getenv('DIRECT_DATABASE_URL') else 'DATABASE_URL'
-    return create_engine(os.environ[key], poolclass=NullPool, hide_parameters=True,
-                         connect_args={'prepare_threshold': None, 'connect_timeout': 3, 'client_encoding': 'UTF8'})
+    pool_options = {'poolclass': NullPool} if direct else {
+        'pool_size': 2, 'max_overflow': 3, 'pool_pre_ping': True, 'pool_recycle': 300,
+    }
+    return create_engine(os.environ[key], hide_parameters=True,
+                         connect_args={'prepare_threshold': None, 'connect_timeout': 3, 'client_encoding': 'UTF8'},
+                         **pool_options)
 
 
 def redis_connection(*, socket_timeout=3):
