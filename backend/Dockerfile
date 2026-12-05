@@ -4,7 +4,7 @@ COPY requirements.txt /tmp/whykart-requirements.txt
 RUN /opt/whykart/bin/pip install --no-cache-dir -r /tmp/whykart-requirements.txt
 
 FROM python:3.14.10-slim-trixie
-ENV PATH=/opt/whykart/bin:$PATH PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+ENV PATH=/opt/whykart/bin:$PATH PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 HOME=/tmp
 WORKDIR /app
 RUN groupadd --gid 10001 whykart && useradd --uid 10001 --gid 10001 --no-create-home whykart
 COPY --from=build /opt/whykart /opt/whykart
