@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { Analytics } from '@vercel/analytics/react';
 import { api, ApiError, flushEvents, track, trackPurchase, type CartSummary, type DemoOrder, type MarketPreview, type OfferPreview, type Product, type Profile } from './api';
 import { Cart, Checkout } from './CartCheckout';
 import { MyAccount } from './MyAccount';
@@ -300,6 +301,7 @@ function App() {
       {content}
     </main>
     <Footer />
+    <Analytics />
   </ShopContext.Provider>;
 }
 
